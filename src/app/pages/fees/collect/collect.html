@@ -1,0 +1,568 @@
+<div class="page">
+
+  <!-- =========================================
+       TOP FILTER / HEADER
+  ========================================== -->
+
+  <div class="top-filter-card">
+
+    <div class="filter-title">
+
+      <div>
+
+        <h2>Fee Collection</h2>
+
+        <p>
+          Manage and collect pending student fee payments
+        </p>
+
+      </div>
+
+    </div>
+
+    <form
+      [formGroup]="form"
+      class="filter-grid">
+
+      <!-- CLASS -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>
+          Select Class Room
+        </mat-label>
+
+        <mat-select
+          formControlName="classRoomId"
+          (selectionChange)="onClassChange()">
+
+          <mat-option
+            *ngFor="let c of classes"
+            [value]="c.id">
+
+            {{ c.displayName }}
+
+          </mat-option>
+
+        </mat-select>
+
+      </mat-form-field>
+
+      <!-- STUDENT -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>
+          Select Student
+        </mat-label>
+
+        <mat-select
+          formControlName="studentId"
+          (selectionChange)="onStudentChange()">
+
+          <mat-option
+            *ngFor="let student of students"
+            [value]="student.id">
+
+            {{ student.fullName }}
+            —
+            {{ student.admissionNo }}
+
+          </mat-option>
+
+        </mat-select>
+
+      </mat-form-field>
+
+    </form>
+
+  </div>
+
+  <!-- =========================================
+       STUDENT HERO SECTION
+  ========================================== -->
+
+  <div
+    class="student-hero"
+    *ngIf="selectedStudent">
+
+    <!-- LEFT SECTION -->
+
+    <div class="hero-left">
+
+      <!-- AVATAR -->
+
+      <div class="hero-avatar">
+
+        {{ selectedStudent.fullName[0] }}
+
+      </div>
+
+      <!-- INFO -->
+
+      <div class="hero-info">
+
+        <div class="hero-name-row">
+
+          <h1>
+            {{ selectedStudent.fullName }}
+          </h1>
+
+          <span class="status-chip">
+
+            Active
+
+          </span>
+
+        </div>
+
+        <!-- META -->
+
+        <div class="hero-meta">
+
+          <div class="meta-item">
+
+            <span class="label">
+              Admission No
+            </span>
+
+            <strong>
+              {{ selectedStudent.admissionNo }}
+            </strong>
+
+          </div>
+
+          <div class="meta-item">
+
+            <span class="label">
+              Class
+            </span>
+
+            <strong>
+              {{ selectedStudent.className }} - {{ selectedStudent.sectionName }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT SUMMARY -->
+
+    <div class="hero-summary">
+
+      <!-- TOTAL DUE -->
+
+      <div class="summary-card due">
+
+        <span>Total Due</span>
+
+        <h2>
+          ₹ {{ selectedStudent.totalDue }}
+        </h2>
+
+      </div>
+
+      <!-- PENDING -->
+
+      <div class="summary-card pending">
+
+        <span>Pending Months</span>
+
+        <h2>
+          {{ feeDemands.length }}
+        </h2>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================
+       TABLE SECTION
+  ========================================== -->
+
+  <mat-card
+    class="table-card"
+    *ngIf="feeDemands.length">
+
+    <!-- TABLE TOOLBAR -->
+
+    <div class="table-toolbar">
+
+      <div>
+
+        <h3>Fee Demands</h3>
+
+        <p>
+          Select fee demands and collect payment
+        </p>
+
+      </div>
+
+      <div class="table-count">
+
+        {{ feeDemands.length }}
+        Pending
+
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-wrapper">
+
+      <table class="fee-table">
+
+        <thead>
+
+          <tr>
+
+            <th width="60">
+              Select
+            </th>
+
+            <th>
+              Month
+            </th>
+
+            <th>
+              Due Date
+            </th>
+
+            <th>
+              Amount
+            </th>
+
+            <th>
+              Concession
+            </th>
+
+            <th>
+              Late Fee
+            </th>
+
+            <th>
+              Net Payable
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th width="180">
+              Pay Amount
+            </th>
+
+            <th width="220">
+              Actions
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <ng-container
+            *ngFor="let demand of feeDemands">
+
+            <!-- =====================================
+                 MAIN ROW
+            ====================================== -->
+
+            <tr [class.row-paid]="demand.isPaid">
+
+              <!-- CHECKBOX -->
+
+              <td>
+
+                <mat-checkbox
+                  [checked]="demand.selected"
+                  [disabled]="demand.isPaid"
+                  (change)="toggleDemand(
+                    demand,
+                    $event.checked
+                  )">
+
+                </mat-checkbox>
+
+              </td>
+
+              <!-- MONTH -->
+
+              <td>
+
+                <div class="month-cell">
+
+                  <strong>
+                    {{ demand.month | date:'MMMM' }}
+                  </strong>
+
+                  <span>
+                    {{ demand.month | date:'yyyy' }}
+                  </span>
+
+                </div>
+
+              </td>
+
+              <!-- DUE DATE -->
+
+              <td>
+
+                {{ demand.dueDate | date:'dd MMM yyyy' }}
+
+              </td>
+
+              <!-- AMOUNT -->
+
+              <td>
+
+                ₹ {{ demand.totalAmount }}
+
+              </td>
+
+              <!-- CONCESSION -->
+
+              <td class="green">
+
+                ₹ {{ demand.concessionAmount }}
+
+              </td>
+
+              <!-- LATE FEE -->
+
+              <td class="orange">
+
+                ₹ {{ demand.lateFee }}
+
+              </td>
+
+              <!-- NET PAYABLE -->
+
+              <td class="blue bold">
+
+                ₹ {{ demand.netPayable }}
+
+              </td>
+
+              <!-- STATUS -->
+              <td>
+                <span
+                  class="status-badge paid"
+                  *ngIf="demand.isPaid">
+                  Paid
+                </span>
+                <span
+                  class="status-badge pending"
+                  *ngIf="!demand.isPaid">
+                  Pending
+                </span>
+              </td>
+
+              <!-- PAY INPUT -->
+
+              <td>
+
+                <mat-form-field
+                  appearance="outline"
+                  class="amount-input">
+
+                  <span matPrefix>
+                    ₹&nbsp;
+                  </span>
+
+                  <input
+                    matInput
+                    type="number"
+                    min="0"
+                    [(ngModel)]="demand.payAmount">
+
+                </mat-form-field>
+
+              </td>
+
+              <!-- ACTIONS -->
+
+              <td>
+
+                <div class="action-buttons">
+
+                  <!-- FULL -->
+
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    (click)="fullPayment(demand)">
+
+                    Full
+
+                  </button>
+
+                  <!-- DETAILS -->
+
+                  <button
+                    mat-stroked-button
+                    color="primary"
+                    (click)="toggleDetails(demand)">
+
+                    {{
+                      expandedDemandId === demand.id
+                        ? 'Hide'
+                        : 'Details'
+                    }}
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+            <!-- =====================================
+                 DETAILS ROW
+            ====================================== -->
+
+            <tr
+              *ngIf="
+                expandedDemandId === demand.id
+              ">
+
+              <td colspan="9">
+
+                <div class="detail-box">
+
+                  <!-- DETAIL TITLE -->
+
+                  <div class="detail-header">
+
+                    <h4>
+                      Fee Breakdown
+                    </h4>
+
+                  </div>
+
+                  <!-- DETAILS -->
+
+                  <div
+                    class="detail-row"
+                    *ngFor="
+                      let item of demand.details
+                    ">
+
+                    <div class="detail-left">
+
+                      {{ item.feeHead }}
+
+                    </div>
+
+                    <div class="detail-right">
+
+                      ₹ {{ item.amount }}
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </ng-container>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </mat-card>
+
+  <!-- =========================================
+       EMPTY STATE
+  ========================================== -->
+
+  <div
+    class="empty-state"
+    *ngIf="
+      selectedStudent &&
+      !feeDemands.length
+    ">
+
+    <div class="empty-icon">
+
+      ✓
+
+    </div>
+
+    <h3>
+      No Pending Fees
+    </h3>
+
+    <p>
+      This student has no pending fee demands
+    </p>
+
+  </div>
+
+  <!-- =========================================
+       STICKY FOOTER
+  ========================================== -->
+
+  <div
+    class="sticky-footer"
+    *ngIf="selectedDemands.length">
+
+    <!-- LEFT -->
+
+    <div class="footer-total">
+
+      <span>
+        Total Selected Amount
+      </span>
+
+      <h2>
+        ₹ {{ totalAmount }}
+      </h2>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="footer-actions">
+
+      <button
+        mat-stroked-button>
+
+        Cancel
+
+      </button>
+
+      <button
+        mat-flat-button
+        color="primary"
+        [disabled]="loading"
+        (click)="submitFees()">
+
+        {{
+          loading
+            ? 'Processing...'
+            : 'Collect Fees'
+        }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

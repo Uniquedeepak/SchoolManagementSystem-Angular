@@ -1,0 +1,172 @@
+
+/* ========== SIDEBAR BASE ========== */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.25s ease;
+}
+
+/* COLLAPSED */
+.sidebar.collapsed {
+  width: 75px;
+}
+
+/* MENU */
+.menu {
+  list-style: none;
+  padding: 14px 10px;
+  margin: 0;
+}
+
+.menu li {
+  margin-bottom: 6px;
+}
+
+/* LINKS */
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.menu i {
+  font-size: 18px;
+  min-width: 20px;
+}
+
+.menu a:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+
+/* ACTIVE */
+.menu a.active {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.25);
+}
+
+/* ========== MASTER GROUP ========== */
+.menu-group {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ACTIVE PARENT */
+.menu-group.active-parent .menu-title {
+  background: rgba(37,99,235,0.15);
+  color: #60a5fa;
+  border-radius: 10px;
+}
+
+/* TITLE */
+.menu-title {
+  padding: 10px 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* ARROW */
+.arrow {
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.menu-group.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* SUBMENU ANIMATION */
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.35s ease;
+}
+
+.menu-group.open .submenu {
+  max-height: 320px;
+  overflow-y: auto;
+  opacity: 1;
+  scrollbar-width: thin; /* Firefox */
+}
+
+.menu-group.open .submenu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.menu-group.open .submenu::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+/* SUB ITEMS */
+.submenu li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 34px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  color: #94a3b8;
+  transition: 0.2s;
+}
+
+.submenu li a:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+
+.submenu li a.active {
+  background: rgba(37,99,235,0.15);
+  color: #60a5fa;
+}
+
+/* COLLAPSED MODE */
+.sidebar.collapsed .menu span,
+.sidebar.collapsed .menu-title,
+.sidebar.collapsed .submenu,
+.sidebar.collapsed .arrow {
+  display: none;
+}
+
+.sidebar.collapsed .menu a {
+  justify-content: center;
+}
+
+.submenu-title {
+
+  padding: 12px 16px 6px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  opacity: .7;
+
+  letter-spacing: .5px;
+}

@@ -1,0 +1,425 @@
+<div class="dialog-header">
+  <div class="header-left">
+    <mat-icon class="icon">school</mat-icon>
+
+    <div>
+      <div class="title">
+        {{ data?.id ? 'Edit Student' : 'Add Student' }}
+      </div>
+
+      <div class="subtitle">
+        Student Registration
+      </div>
+    </div>
+  </div>
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button (click)="close()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="dialog-body">
+
+<form [formGroup]="form">
+
+<!-- PHOTO -->
+<div class="photo-section">
+
+  <div class="photo-wrapper">
+    <img *ngIf="photoPreview; else placeholder" [src]="photoPreview" />
+
+    <ng-template #placeholder>
+      <div class="placeholder">
+        <mat-icon>person</mat-icon>
+      </div>
+    </ng-template>
+  </div>
+
+  <input
+    type="file"
+    hidden
+    #fileInput
+    (change)="onFileChange($event)"
+  >
+
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="fileInput.click()"
+  >
+    <mat-icon>upload</mat-icon>
+    Upload Photo
+  </button>
+
+</div>
+
+<!-- PERSONAL -->
+<div class="section">
+
+  <div class="section-title">
+    Personal Details
+  </div>
+
+  <div class="grid">
+
+    <mat-form-field appearance="outline">
+      <mat-label>First Name *</mat-label>
+      <input matInput formControlName="firstName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>DOB</mat-label>
+
+      <input
+        matInput
+        [matDatepicker]="picker"
+        formControlName="dob"
+      >
+
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="picker"
+      ></mat-datepicker-toggle>
+
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Gender</mat-label>
+
+      <mat-select formControlName="gender">
+        <mat-option
+          *ngFor="let g of genderList"
+          [value]="g.value"
+        >
+          {{ g.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Blood Group</mat-label>
+
+      <mat-select formControlName="bloodGroup">
+        <mat-option
+          *ngFor="let b of bloodGroupList"
+          [value]="b.value"
+        >
+          {{ b.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nationality</mat-label>
+      <input matInput formControlName="nationality">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mother Tongue</mat-label>
+      <input matInput formControlName="motherTongue">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+
+      <mat-select formControlName="studentCategoryId">
+        <mat-option
+          *ngFor="let c of categoryList"
+          [value]="c.id"
+        >
+          {{ c.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Religion</mat-label>
+      <input matInput formControlName="religion">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Caste</mat-label>
+      <input matInput formControlName="caste">
+    </mat-form-field>
+
+  </div>
+
+</div>
+
+<!-- CBSE -->
+<div class="section">
+
+  <div class="section-title">
+    CBSE Details
+  </div>
+
+  <div class="grid">
+
+    <mat-form-field appearance="outline">
+      <mat-label>CBSE Registration No</mat-label>
+      <input matInput formControlName="cbseRegistrationNo">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Roll No</mat-label>
+      <input matInput formControlName="rollNo">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>APAAR ID</mat-label>
+      <input matInput formControlName="apaarId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Aadhaar No</mat-label>
+      <input matInput formControlName="aadhaarNo">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>PAN</mat-label>
+      <input matInput formControlName="pan">
+    </mat-form-field>
+
+  </div>
+
+</div>
+
+<!-- FAMILY -->
+<div class="section">
+
+  <div class="section-title">
+    Family Details
+  </div>
+
+  <div class="grid">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Father Name</mat-label>
+      <input matInput formControlName="fatherName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Father Mobile</mat-label>
+      <input matInput formControlName="fatherMobile">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mother Name</mat-label>
+      <input matInput formControlName="motherName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mother Mobile</mat-label>
+      <input matInput formControlName="motherMobile">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Emergency Contact</mat-label>
+      <input matInput formControlName="emergencyContactNo">
+    </mat-form-field>
+
+  </div>
+
+</div>
+
+<!-- ADDRESS -->
+<div class="section">
+
+  <div class="section-title">
+    Address Details
+  </div>
+
+  <div class="grid">
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Address Line 1</mat-label>
+      <input matInput formControlName="addressLine1">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Address Line 2</mat-label>
+      <input matInput formControlName="addressLine2">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>City</mat-label>
+      <input matInput formControlName="city">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>District</mat-label>
+      <input matInput formControlName="district">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>State</mat-label>
+      <input matInput formControlName="state">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Pincode</mat-label>
+      <input matInput formControlName="pincode">
+    </mat-form-field>
+
+  </div>
+
+</div>
+
+<!-- ACADEMIC -->
+<div class="section">
+
+  <div class="section-title">
+    Academic Details
+  </div>
+
+  <div class="grid">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Class Room *</mat-label>
+
+      <mat-select formControlName="classRoomId">
+
+        <mat-option
+          *ngFor="let c of classes"
+          [value]="c.id"
+        >
+          {{ c.displayName }}
+        </mat-option>
+
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Academic Session</mat-label>
+
+      <mat-select formControlName="academicSessionId">
+
+        <mat-option
+          *ngFor="let s of sessions"
+          [value]="s.id"
+        >
+          {{ s.name }}
+        </mat-option>
+
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Admission Date</mat-label>
+
+      <input
+        matInput
+        [matDatepicker]="admissionPicker"
+        formControlName="admissionDate"
+      >
+
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="admissionPicker"
+      ></mat-datepicker-toggle>
+
+      <mat-datepicker #admissionPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Previous School</mat-label>
+      <input matInput formControlName="previousSchool">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>TC Number</mat-label>
+      <input matInput formControlName="tcNumber">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>TC Date</mat-label>
+
+      <input
+        matInput
+        [matDatepicker]="tcPicker"
+        formControlName="tcDate"
+      >
+
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="tcPicker"
+      ></mat-datepicker-toggle>
+
+      <mat-datepicker #tcPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+
+      <mat-select formControlName="status">
+        <mat-option
+          *ngFor="let s of statusList"
+          [value]="s.value"
+        >
+          {{ s.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+  </div>
+
+</div>
+
+<!-- TRANSPORT -->
+<div class="section">
+
+  <div class="section-title">
+    Transport
+  </div>
+
+  <div class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Transport Route</mat-label>
+      <mat-select formControlName="transportRouteId">
+        <mat-option [value]="null">None</mat-option>
+        <mat-option
+          *ngFor="let t of transportRoutes"
+          [value]="t.id">
+          {{ t.name }} - {{ t.monthlyCharge}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+</div>
+
+</form>
+
+</div>
+
+<div class="dialog-footer">
+
+  <button
+    mat-stroked-button
+    (click)="close()"
+  >
+    Cancel
+  </button>
+
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="save()"
+    [disabled]="form.invalid || loading"
+  >
+    <mat-icon *ngIf="loading">
+      hourglass_top
+    </mat-icon>
+
+    {{ loading ? 'Saving...' : 'Save Student' }}
+  </button>
+
+</div>

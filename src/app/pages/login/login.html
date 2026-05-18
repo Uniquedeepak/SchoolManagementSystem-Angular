@@ -1,0 +1,72 @@
+<div class="login-container">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+
+    <div class="branding">
+      <img src="assets/logo.png" class="logo" />
+
+      <h1>My School ERP</h1>
+      <p>Smart School Management System</p>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <mat-card class="login-card">
+
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Login to continue</p>
+
+      <div class="error" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <!-- IMPORTANT FIX: use ngSubmit ONLY -->
+      <form (ngSubmit)="login()" #loginForm="ngForm" novalidate>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Username</mat-label>
+          <input matInput
+                 [(ngModel)]="form.username"
+                 name="username"
+                 required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Password</mat-label>
+
+          <input matInput
+                 [type]="hide ? 'password' : 'text'"
+                 [(ngModel)]="form.password"
+                 name="password"
+                 required />
+
+          <button mat-icon-button matSuffix type="button"
+                  (click)="hide = !hide">
+            <mat-icon>
+              {{ hide ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+          </button>
+        </mat-form-field>
+
+        <!-- IMPORTANT: must be submit -->
+        <button mat-raised-button color="primary"
+                class="full login-btn"
+                type="submit"
+                [disabled]="loading">
+
+          <mat-spinner *ngIf="loading" diameter="18"></mat-spinner>
+          <span *ngIf="!loading">Login</span>
+
+        </button>
+
+      </form>
+
+    </mat-card>
+
+  </div>
+
+</div>

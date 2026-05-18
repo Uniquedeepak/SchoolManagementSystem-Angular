@@ -1,0 +1,111 @@
+<div class="page-header">
+  <h2>Sessions</h2>
+
+  <button mat-raised-button color="primary" (click)="add()">
+    <mat-icon>add</mat-icon>
+    Add Session
+  </button>
+</div>
+
+<mat-form-field appearance="outline" style="width:300px">
+  <mat-label>Search</mat-label>
+  <input matInput (keyup)="applyFilter($event)">
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+  <!-- NAME -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef>Name</th>
+    <td mat-cell *matCellDef="let row">
+
+      <span *ngIf="!row._editing">{{ row.name }}</span>
+      <input *ngIf="row._editing" matInput [(ngModel)]="row.name">
+
+    </td>
+  </ng-container>
+
+  <!-- START DATE -->
+  <ng-container matColumnDef="startDate">
+    <th mat-header-cell *matHeaderCellDef>Start Date</th>
+    <td mat-cell *matCellDef="let row">
+
+      <span *ngIf="!row._editing">{{ row.startDate }}</span>
+      <input *ngIf="row._editing" matInput type="date" [(ngModel)]="row.startDate">
+
+    </td>
+  </ng-container>
+
+  <!-- END DATE -->
+  <ng-container matColumnDef="endDate">
+    <th mat-header-cell *matHeaderCellDef>End Date</th>
+    <td mat-cell *matCellDef="let row">
+
+      <span *ngIf="!row._editing">{{ row.endDate }}</span>
+      <input *ngIf="row._editing" matInput type="date" [(ngModel)]="row.endDate">
+
+    </td>
+  </ng-container>
+
+  <!-- ACTIVE -->
+  <ng-container matColumnDef="isActive">
+    <th mat-header-cell *matHeaderCellDef>Active</th>
+    <td mat-cell *matCellDef="let row">
+
+      <span *ngIf="!row._editing">
+        {{ row.isActive ? 'Yes' : 'No' }}
+      </span>
+
+      <mat-checkbox *ngIf="row._editing" [(ngModel)]="row.isActive">
+        Active
+      </mat-checkbox>
+
+    </td>
+  </ng-container>
+
+  <!-- ACTIONS -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let row">
+
+      <button mat-icon-button color="accent"
+                *ngIf="!row.isActive"
+                tooltip="Activate"
+                (click)="activate(row.id)">
+        <mat-icon>play_arrow</mat-icon>
+      </button>
+
+      <span *ngIf="row.isActive" class="active-badge">
+        Active
+      </span>  
+      
+      <button mat-icon-button color="primary"
+              *ngIf="row._editing"
+              (click)="save(row)">
+        <mat-icon>check</mat-icon>
+      </button>
+
+      <button mat-icon-button color="warn"
+              *ngIf="row._editing"
+              (click)="cancel(row)">
+        <mat-icon>close</mat-icon>
+      </button>
+
+      <button mat-icon-button *ngIf="!row._editing"
+              (click)="edit(row)">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <button mat-icon-button color="warn"
+              *ngIf="!row._editing"
+              (click)="delete(row.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+</table>

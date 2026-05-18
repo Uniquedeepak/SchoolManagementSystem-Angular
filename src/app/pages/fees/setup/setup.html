@@ -1,0 +1,231 @@
+<mat-toolbar color="primary">Fee Setup</mat-toolbar>
+
+<div class="page">
+
+<mat-tab-group>
+
+<!-- ================= FEE TYPE ================= -->
+<mat-tab label="Fee Type">
+
+<button mat-raised-button color="primary" (click)="addFeeType()">
+  + Add Fee Type
+</button>
+
+<table mat-table [dataSource]="feeTypeData" class="table">
+
+<!-- NAME -->
+<ng-container matColumnDef="name">
+  <th mat-header-cell *matHeaderCellDef>Name</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      {{ row.name }}
+    </span>
+
+    <input *ngIf="editingRowId === row.id || row.isNew"
+           [(ngModel)]="row.name">
+
+  </td>
+</ng-container>
+
+<!-- ACTIONS -->
+<ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef>Actions</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <!-- SAVE -->
+    <button mat-icon-button color="primary"
+            (click)="saveFeeType(row)">
+      <mat-icon>check</mat-icon>
+    </button>
+
+    <!-- EDIT -->
+    <button mat-icon-button color="primary"
+            *ngIf="!row.isNew && editingRowId !== row.id"
+            (click)="edit(row)">
+      <mat-icon>edit</mat-icon>
+    </button>
+
+    <!-- ❌ CANCEL (NEW FIX) -->
+    <button mat-icon-button color="warn"
+            *ngIf="editingRowId === row.id"
+            (click)="cancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <!-- DELETE -->
+    <button mat-icon-button color="warn"
+            (click)="deleteFeeType(row)">
+      <mat-icon>delete</mat-icon>
+    </button>
+
+  </td>
+</ng-container>
+
+<tr mat-header-row *matHeaderRowDef="feeTypeColumns"></tr>
+<tr mat-row *matRowDef="let row; columns: feeTypeColumns"></tr>
+
+</table>
+
+</mat-tab>
+
+<!-- ================= STRUCTURE ================= -->
+<mat-tab label="Fee Structure">
+
+<button mat-raised-button color="primary" (click)="addStructure()">
+  + Add Structure
+</button>
+
+<table mat-table [dataSource]="structureData" class="table">
+
+<!-- CLASS -->
+<ng-container matColumnDef="class">
+  <th mat-header-cell *matHeaderCellDef>Class</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      {{ getClassName(row.classId) }}
+    </span>
+
+    <mat-select *ngIf="editingRowId === row.id || row.isNew"
+                [(ngModel)]="row.classId">
+      <mat-option *ngFor="let c of classes" [value]="c.id">
+        {{ c.name }}
+      </mat-option>
+    </mat-select>
+
+  </td>
+</ng-container>
+
+<!-- FEE TYPE (FIXED GUID ISSUE) -->
+<ng-container matColumnDef="feeType">
+  <th mat-header-cell *matHeaderCellDef>Fee Type</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      {{ getFeeTypeName(row.feeTypeId) }}
+    </span>
+
+    <mat-select *ngIf="editingRowId === row.id || row.isNew"
+                [(ngModel)]="row.feeTypeId">
+      <mat-option *ngFor="let f of feeTypes" [value]="f.id">
+        {{ f.name }}
+      </mat-option>
+    </mat-select>
+
+  </td>
+</ng-container>
+
+<!-- AMOUNT -->
+<ng-container matColumnDef="amount">
+  <th mat-header-cell *matHeaderCellDef>Amount</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      ₹{{ row.amount }}
+    </span>
+
+    <input *ngIf="editingRowId === row.id || row.isNew"
+           type="number"
+           [(ngModel)]="row.amount">
+
+  </td>
+</ng-container>
+
+<!-- FREQUENCY -->
+<ng-container matColumnDef="frequency">
+  <th mat-header-cell *matHeaderCellDef>Frequency</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      {{ row.frequency }}
+    </span>
+
+    <!-- <mat-select *ngIf="editingRowId === row.id || row.isNew"
+                [(ngModel)]="row.frequency">
+      <mat-option value="Monthly">Monthly</mat-option>
+      <mat-option value="Quarterly">Quarterly</mat-option>
+      <mat-option value="Yearly">Yearly</mat-option>
+    </mat-select> -->
+    <!-- <mat-select *ngIf="editingRowId === row.id || row.isNew" [(ngModel)]="row.frequency">
+      <mat-option *ngFor="let s of feeFrequencyList" [value]="s.value">
+        {{ s.label }}
+      </mat-option>
+    </mat-select> -->
+
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="months">
+    <th mat-header-cell *matHeaderCellDef>Months</th>
+
+    <td mat-cell *matCellDef="let row">
+
+      <span *ngIf="editingRowId !== row.id && !row.isNew">
+        {{ row.months?.join(', ') }}
+      </span>
+
+      <mat-select *ngIf="editingRowId === row.id || row.isNew"
+                  [(ngModel)]="row.months"
+                  multiple>
+
+        <mat-option *ngFor="let m of [1,2,3,4,5,6,7,8,9,10,11,12]" [value]="m">
+          {{ m }}
+        </mat-option>
+
+      </mat-select>
+
+    </td>
+  </ng-container>
+
+<!-- ACTIONS -->
+<ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef>Actions</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <!-- SAVE -->
+    <button mat-icon-button color="primary"
+            (click)="saveStructure(row)">
+      <mat-icon>check</mat-icon>
+    </button>
+
+    <!-- EDIT -->
+    <button mat-icon-button color="primary"
+            *ngIf="!row.isNew && editingRowId !== row.id"
+            (click)="edit(row)">
+      <mat-icon>edit</mat-icon>
+    </button>
+
+    <!-- ❌ CANCEL (FIX) -->
+    <button mat-icon-button color="warn"
+            *ngIf="editingRowId === row.id"
+            (click)="cancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <!-- DELETE -->
+    <button mat-icon-button color="warn"
+            (click)="deleteStructure(row)">
+      <mat-icon>delete</mat-icon>
+    </button>
+
+  </td>
+</ng-container>
+
+<tr mat-header-row *matHeaderRowDef="structureColumns"></tr>
+<tr mat-row *matRowDef="let row; columns: structureColumns"></tr>
+
+</table>
+
+</mat-tab>
+
+</mat-tab-group>
+
+</div>

@@ -1,0 +1,306 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+  <ul class="menu">
+    <!-- DASHBOARD -->
+    <li>
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+
+        matTooltip="Dashboard"
+        [matTooltipDisabled]="!collapsed"
+        matTooltipPosition="right">
+
+        <i class="bi bi-speedometer2"></i>
+        <span *ngIf="!collapsed">
+          Dashboard
+        </span>
+      </a>
+    </li>
+
+    <!-- STUDENTS -->
+    <li>
+      <a
+        routerLink="/students"
+        routerLinkActive="active"
+
+        matTooltip="Students"
+        [matTooltipDisabled]="!collapsed"
+        matTooltipPosition="right">
+        <i class="bi bi-people"></i>
+        <span *ngIf="!collapsed">
+          Students
+        </span>
+      </a>
+    </li>
+
+    <!-- CLASSES -->
+    <li>
+      <a
+        routerLink="/classes"
+        routerLinkActive="active"
+
+        matTooltip="Classes"
+        [matTooltipDisabled]="!collapsed"
+        matTooltipPosition="right">
+        <i class="bi bi-easel"></i>
+        <span *ngIf="!collapsed">
+          Classes
+        </span>
+      </a>
+    </li>
+
+    <!-- SESSIONS -->
+    <li>
+      <a
+        routerLink="/sessions"
+        routerLinkActive="active"
+
+        matTooltip="Sessions"
+        [matTooltipDisabled]="!collapsed"
+        matTooltipPosition="right">
+        <i class="bi bi-calendar"></i>
+        <span *ngIf="!collapsed">
+          Sessions
+        </span>
+      </a>
+    </li>
+
+    <!-- MASTER DATA -->
+    <li class="menu-group"
+        [class.open]="masterOpen"
+        [class.active-parent]="isMasterActive()">
+      <div
+        class="menu-title"
+        (click)="masterOpen = !masterOpen"
+        matTooltip="Master Data"
+        [matTooltipDisabled]="!collapsed"
+        matTooltipPosition="right">
+        <i class="bi bi-database"></i>
+        <span *ngIf="!collapsed">
+          MASTER DATA
+        </span>
+        <i
+          class="bi bi-chevron-down arrow"
+          *ngIf="!collapsed">
+        </i>
+      </div>
+      <ul class="submenu">
+
+        <!-- ACADEMIC -->
+        <li class="submenu-title">
+          Academic
+        </li>
+        <li>
+          <a
+            routerLink="/master/classmaster"
+            routerLinkActive="active">
+            <i class="bi bi-easel"></i>
+            <span>Class Masters</span>
+          </a>
+        </li>
+         <li>
+          <a
+            routerLink="/master/sections"
+            routerLinkActive="active">
+            <i class="bi bi-grid"></i>
+            <span>Sections</span>
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/master/class-streams"
+            routerLinkActive="active">
+
+            <i class="bi bi-diagram-3"></i>
+            <span>Class Streams</span>
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/master/student-categories"
+            routerLinkActive="active">
+
+            <i class="bi bi-people"></i>
+            <span>Student Categories</span>
+          </a>
+        </li>
+
+        <!-- FEES -->
+
+        <li class="submenu-title">
+          Fee Masters
+        </li>
+
+        <li>
+          <a
+            routerLink="/master/fee-types"
+            routerLinkActive="active">
+            <i class="bi bi-cash"></i>
+            <span>Fee Types</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/master/fee-structures"
+            routerLinkActive="active">
+            <i class="bi bi-cash-stack"></i>
+            <span>Fee Structures</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/master/fee-frequencies"
+            routerLinkActive="active">
+            <i class="bi bi-calendar-range"></i>
+            <span>Fee Frequencies</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/master/concession-types"
+            routerLinkActive="active">
+            <i class="bi bi-percent"></i>
+            <span>Concession Types</span>
+          </a>
+        </li>
+
+        <!-- TRANSPORT -->
+        <li class="submenu-title">
+          Transport
+        </li>
+        <li>
+          <a
+            routerLink="/master/transport-routes"
+            routerLinkActive="active">
+            <i class="bi bi-bus-front"></i>
+            <span>Transport Routes</span>
+          </a>
+        </li>
+
+        <!-- SYSTEM -->
+        <li class="submenu-title">
+          System
+        </li>
+        <li>
+          <a
+            routerLink="/master/app-settings"
+            routerLinkActive="active">
+            <i class="bi bi-gear"></i>
+            <span>App Settings</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </li>
+
+    <!-- FEES -->
+
+    <li class="menu-group"
+        [class.open]="feeOpen"
+        [class.active-parent]="isFeeActive()">
+
+      <div
+        class="menu-title"
+
+        (click)="feeOpen = !feeOpen"
+
+        matTooltip="Fees"
+        [matTooltipDisabled]="!collapsed"
+        matTooltipPosition="right">
+
+        <i class="bi bi-cash-stack"></i>
+
+        <span *ngIf="!collapsed">
+          FEES
+        </span>
+
+        <i
+          class="bi bi-chevron-down arrow"
+          *ngIf="!collapsed">
+        </i>
+
+      </div>
+
+      <ul class="submenu">
+
+        <li>
+
+          <a
+            routerLink="/fees/collect"
+            routerLinkActive="active">
+
+            <i class="bi bi-cash"></i>
+
+            <span>Collect Fee</span>
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a
+            routerLink="/fees/demand"
+            routerLinkActive="active">
+
+            <i class="bi bi-receipt"></i>
+
+            <span>Fee Demand</span>
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a
+            routerLink="/fees/setup"
+            routerLinkActive="active">
+
+            <i class="bi bi-sliders"></i>
+
+            <span>Fee Setup</span>
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a
+            routerLink="/fees/late-rules"
+            routerLinkActive="active">
+
+            <i class="bi bi-clock-history"></i>
+
+            <span>Late Fee Rules</span>
+
+          </a>
+
+        </li>
+
+        <li>
+
+          <a
+            routerLink="/fees/receipts"
+            routerLinkActive="active">
+
+            <i class="bi bi-file-earmark-text"></i>
+
+            <span>Receipts</span>
+
+          </a>
+
+        </li>
+
+      </ul>
+
+    </li>
+
+  </ul>
+
+</div>

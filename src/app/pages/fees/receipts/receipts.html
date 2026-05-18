@@ -1,0 +1,36 @@
+<div class="page-header">
+  <h2>Receipts</h2>
+</div>
+
+<form [formGroup]="form" class="card">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Receipt Number</mat-label>
+    <input matInput formControlName="receiptNo" placeholder="Enter receipt no">
+
+    <mat-error *ngIf="form.get('receiptNo')?.hasError('required')">
+      Receipt number is required
+    </mat-error>
+  </mat-form-field>
+
+  <div class="actions">
+
+    <button mat-stroked-button
+            color="primary"
+            (click)="view()">
+
+      <mat-icon>visibility</mat-icon>
+      View
+    </button>
+
+    <button mat-raised-button
+            color="accent"
+            (click)="download()">
+
+      <mat-icon>download</mat-icon>
+      Download
+    </button>
+
+  </div>
+
+</form>

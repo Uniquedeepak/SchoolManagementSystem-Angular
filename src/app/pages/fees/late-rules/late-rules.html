@@ -1,0 +1,121 @@
+<mat-toolbar color="primary">Late Fee Rules</mat-toolbar>
+
+<div class="page">
+
+<button mat-raised-button color="primary" (click)="addRow()">
+  + Add Rule
+</button>
+
+<table mat-table [dataSource]="data" class="mat-elevation-z2">
+
+<!-- GRACE DAYS -->
+<ng-container matColumnDef="graceDays">
+  <th mat-header-cell *matHeaderCellDef>Grace Days</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      {{ row.graceDays }}
+    </span>
+
+    <input *ngIf="editingRowId === row.id || row.isNew"
+           type="number"
+           [(ngModel)]="row.graceDays">
+
+  </td>
+</ng-container>
+
+<!-- DAILY PENALTY -->
+<ng-container matColumnDef="dailyPenalty">
+  <th mat-header-cell *matHeaderCellDef>Daily Penalty</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      {{ row.dailyPenalty }}
+    </span>
+
+    <input *ngIf="editingRowId === row.id || row.isNew"
+           type="number"
+           [(ngModel)]="row.dailyPenalty">
+
+  </td>
+</ng-container>
+
+<!-- MAX PENALTY -->
+<ng-container matColumnDef="maxPenalty">
+  <th mat-header-cell *matHeaderCellDef>Max Penalty</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      {{ row.maxPenalty }}
+    </span>
+
+    <input *ngIf="editingRowId === row.id || row.isNew"
+           type="number"
+           [(ngModel)]="row.maxPenalty">
+
+  </td>
+</ng-container>
+
+<!-- TYPE -->
+<ng-container matColumnDef="isPercentage">
+  <th mat-header-cell *matHeaderCellDef>Type</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <span *ngIf="editingRowId !== row.id && !row.isNew">
+      {{ row.isPercentage ? 'Percentage' : 'Fixed' }}
+    </span>
+
+    <mat-select *ngIf="editingRowId === row.id || row.isNew"
+                [(ngModel)]="row.isPercentage">
+      <mat-option [value]="true">Percentage</mat-option>
+      <mat-option [value]="false">Fixed</mat-option>
+    </mat-select>
+
+  </td>
+</ng-container>
+
+<!-- ACTIONS -->
+<ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef>Actions</th>
+
+  <td mat-cell *matCellDef="let row">
+
+    <!-- SAVE -->
+    <button mat-icon-button color="primary"
+            (click)="save(row)">
+      <mat-icon>check</mat-icon>
+    </button>
+
+    <!-- EDIT -->
+    <button mat-icon-button color="accent"
+            *ngIf="!row.isNew && editingRowId !== row.id"
+            (click)="edit(row)">
+      <mat-icon>edit</mat-icon>
+    </button>
+
+    <!-- CANCEL -->
+    <button mat-icon-button color="warn"
+            *ngIf="editingRowId === row.id"
+            (click)="cancelEdit()">
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <!-- DELETE -->
+    <button mat-icon-button color="warn"
+            (click)="delete(row)">
+      <mat-icon>delete</mat-icon>
+    </button>
+
+  </td>
+</ng-container>
+
+<tr mat-header-row *matHeaderRowDef="columns"></tr>
+<tr mat-row *matRowDef="let row; columns: columns"></tr>
+
+</table>
+
+</div>
